@@ -29,9 +29,9 @@ function check(name, cond, detail) {
     await page.goto(BASE + '/', { waitUntil: 'load' });
     await page.waitForTimeout(400);
     check('dashboard title', /Office by bittuhere/i.test(await page.title()));
-    check('canonical', (await page.getAttribute('link[rel=canonical]', 'href')) === 'https://msoffice-web.pages.dev/');
-    check('og:url', (await page.getAttribute('meta[property="og:url"]', 'content')) === 'https://msoffice-web.pages.dev/');
-    check('og:image', (await page.getAttribute('meta[property="og:image"]', 'content')) === 'https://msoffice-web.pages.dev/assets/og-image.png');
+    check('canonical', (await page.getAttribute('link[rel=canonical]', 'href')) === 'https://msoffice-bittuhere.pages.dev/');
+    check('og:url', (await page.getAttribute('meta[property="og:url"]', 'content')) === 'https://msoffice-bittuhere.pages.dev/');
+    check('og:image', (await page.getAttribute('meta[property="og:image"]', 'content')) === 'https://msoffice-bittuhere.pages.dev/assets/og-image.png');
     check('twitter card', (await page.getAttribute('meta[name="twitter:card"]', 'content')) === 'summary_large_image');
     check('JSON-LD present', await page.evaluate(() => !!document.querySelector('script[type="application/ld+json"]')));
     check('4 app tiles', await page.locator('#tiles .tile').count() === 4);
@@ -69,11 +69,11 @@ function check(name, cond, detail) {
     await page.waitForTimeout(600);
     check(`${label}: namespace ${ns} exposed`, await page.evaluate(n => typeof window[n] === 'object' && window[n] !== null, ns));
     check(`${label}: title has brand`, /Office by bittuhere/i.test(await page.title()));
-    check(`${label}: canonical`, (await page.getAttribute('link[rel=canonical]', 'href')) === `https://msoffice-web.pages.dev/${id}/`);
+    check(`${label}: canonical`, (await page.getAttribute('link[rel=canonical]', 'href')) === `https://msoffice-bittuhere.pages.dev/${id}/`);
     check(`${label}: og tags`, (await page.getAttribute('meta[property="og:type"]', 'content')) === 'website');
     check(`${label}: back-home link`, await page.locator('#back-home').count() === 1);
     const href = await page.getAttribute('#back-home', 'href');
-    check(`${label}: back-home href resolved`, typeof href === 'string' && (href === '../index.html' || href === 'https://msoffice-web.pages.dev/'), href);
+    check(`${label}: back-home href resolved`, typeof href === 'string' && (href === '../index.html' || href === 'https://msoffice-bittuhere.pages.dev/'), href);
     // transcribe base override hook exists on onenote
     if (id === 'onenote') {
       check('onenote: transcribe API', await page.evaluate(() => typeof window.ON.openTranscribe === 'function'));
@@ -96,7 +96,7 @@ function check(name, cond, detail) {
     const r = await page.request.get(BASE + '/robots.txt');
     check('robots.txt', r.status() === 200 && (await r.text()).includes('Sitemap'));
     const s = await page.request.get(BASE + '/sitemap.xml');
-    check('sitemap.xml', s.status() === 200 && (await s.text()).includes('msoffice-web.pages.dev'));
+    check('sitemap.xml', s.status() === 200 && (await s.text()).includes('msoffice-bittuhere.pages.dev'));
     const m = await page.request.get(BASE + '/manifest.json');
     check('manifest.json', m.status() === 200);
     await page.close();

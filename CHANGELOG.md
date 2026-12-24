@@ -12,7 +12,7 @@ The format follows [Keep a Changelog](https://keepachangelog.com/), and the proj
   - `assets/` brand set: `favicon.svg`, `favicon.png`, `og-image.png` (1200×630 social card),
     `preview.png` (dashboard mockup) and a generator script (`tools/make-assets.py`).
   - `robots.txt` and `sitemap.xml` pointing at the canonical domain
-    `https://msoffice-web.pages.dev`.
+    `https://msoffice-bittuhere.pages.dev`.
   - `manifest.json` web app manifest with app shortcuts.
   - Branded `404.html` not-found page.
   - `_headers` with Cloudflare Pages cache rules (immutable assets, revalidated HTML,

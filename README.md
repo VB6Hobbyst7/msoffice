@@ -8,7 +8,7 @@
 Excel, Word, PowerPoint, OneNote** — built from **plain HTML/CSS/JS with zero dependencies and zero
 build tooling**, saved into **IndexedDB**, and guarded by **~1,140 automated end-to-end checks**.
 
-**Live:** <https://msoffice-web.pages.dev> · **Source:** <https://github.com/bittuhere/msoffice>
+**Live:** <https://msoffice-bittuhere.pages.dev> · **Source:** <https://github.com/bittuhere/msoffice>
 
 ![license](https://img.shields.io/badge/license-Apache--2.0-blue) ![deps](https://img.shields.io/badge/dependencies-zero-success) ![build](https://img.shields.io/badge/build-none-brightgreen) ![storage](https://img.shields.io/badge/storage-IndexedDB-0F6CBD)
 
@@ -93,7 +93,7 @@ LICENSE / NOTICE    Apache 2.0 attribution
 ## SEO & sharing
 
 The suite is wired so searches for **"Office by bittuhere"** surface the right pages:
-canonical domain `https://msoffice-web.pages.dev`, Open Graph + Twitter cards on every
+canonical domain `https://msoffice-bittuhere.pages.dev`, Open Graph + Twitter cards on every
 page, a `WebApplication` JSON-LD block on the dashboard, `robots.txt` and `sitemap.xml`, and
 brand assets in `assets/` (favicon, `og-image.png` 1200×630, `preview.png`). See [docs/seo.html](docs/seo.html).
 

@@ -1,5 +1,5 @@
 # Cloudflare Pages configuration for Office by bittuhere
-# https://msoffice-web.pages.dev/
+# https://msoffice-bittuhere.pages.dev/
 
 # HTML pages: always revalidate so updates ship instantly
 /*.html
