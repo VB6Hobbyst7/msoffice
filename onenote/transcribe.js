@@ -20,14 +20,36 @@
    through ONNX Runtime Web — everything executes locally in this browser.
    No server, no cloud, no fake output. If the model cannot load, the dialog
    says so honestly.
-   Model files : ./models/Xenova/whisper-tiny/...   (~45 MB, downloaded once
-                 with the app; served statically like any other asset)
+   Model files : ./models/Xenova/whisper-tiny/...   (~45 MB; the decoder alone
+                 is ~30 MB and exceeds the 25 MB hosting threshold)
    Engine files: ./vendor/transformers/ (MIT — @xenova/transformers 2.17.2)
+
+   HEAVY-ASSET STRATEGY (temporary):
+   Only the speech MODEL is offloaded to the already-active GitHub Pages copy
+   while the suite is hosted on its own domain (the decoder alone is ~30 MB,
+   above the 25 MB threshold):
+     - model files:  https://bittuhere.github.io/msoffice/onenote/models/
+   The ONNX Runtime Web wasm binaries (each < 10 MB) stay local under
+   ./vendor/transformers/ — they are shipped with the app.
+   When the page itself is served from GitHub Pages the local model folder is
+   used. Override the model base with window.MSOFFICE_MODELS_BASE if you
+   host the model elsewhere.
    ========================================================================== */
 'use strict';
 (function () {
   const ON = window.ON;
   const { el, $, $$, uid, svgIcon, fmtKB } = ON;
+
+  /* ---------------- heavy-asset base resolution ---------------- */
+  const GITHUB_PAGES_BASE = 'https://bittuhere.github.io/msoffice/onenote/';
+  const onGitHubPages = location.hostname === 'bittuhere.github.io' ||
+                        location.hostname === 'www.bittuhere.github.io';
+  function modelBase() {
+    if (window.MSOFFICE_MODELS_BASE) return window.MSOFFICE_MODELS_BASE;
+    return onGitHubPages ? './models/' : GITHUB_PAGES_BASE + 'models/';
+  }
+  /* wasm engine lives next to transformers.min.js and ships with the app */
+  const WASM_PATHS = './vendor/transformers/';
 
   /* ---------------- lazy pipeline ---------------- */
   let XP = null, pipe = null, pipeLoading = null;
@@ -47,9 +69,10 @@
         XP = await import('./vendor/transformers/transformers.min.js');
         XP.env.allowRemoteModels = false;
         XP.env.allowLocalModels = true;
-        XP.env.localModelPath = './models/';
+        XP.env.localModelPath = modelBase();
         XP.env.useBrowserCache = true;
         try {
+          XP.env.backends.onnx.wasm.wasmPaths = WASM_PATHS;
           XP.env.backends.onnx.wasm.numThreads =
             (self.crossOriginIsolated ? Math.min(4, navigator.hardwareConcurrency || 2) : 1);
         } catch (e) { /* older Sandboxes */ }

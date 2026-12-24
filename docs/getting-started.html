@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Getting Started — Office by bittuhere</title>
+<meta name="description" content="Get started with Office by bittuhere in minutes: open the suite, use Excel, Word, PowerPoint and OneNote, save files offline, and how to run it locally.">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://msoffice.bittuhere.pages.dev/docs/getting-started.html">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Getting Started — Office by bittuhere">
+<meta property="og:description" content="Open the suite, use the four apps, save files offline — and how to run it locally.">
+<meta property="og:url" content="https://msoffice.bittuhere.pages.dev/docs/getting-started.html">
+<meta property="og:image" content="https://msoffice.bittuhere.pages.dev/assets/og-image.png">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="docs.css">
+</head>
+<body>
+<div class="topbar">
+  <div class="logo"><span style="background:#F25022"></span><span style="background:#7FBA00"></span><span style="background:#00A4EF"></span><span style="background:#FFB900"></span></div>
+  <span class="brand">Office <small>· by bittuhere</small></span>
+  <nav>
+    <a href="../index.html">Dashboard</a>
+    <a href="getting-started.html" class="active">Getting Started</a>
+    <a href="architecture.html">Architecture</a>
+    <a href="deployment.html">Deployment</a>
+    <a href="seo.html">SEO</a>
+    <a href="testing.html">Testing</a>
+    <a href="faq.html">FAQ</a>
+    <a href="privacy.html">Privacy</a>
+  </nav>
+</div>
+<div class="shell">
+  <div class="hero">
+    <div>
+      <h1>Getting started</h1>
+      <p>Office by bittuhere is a free, zero-dependency office suite that runs entirely in your browser. No account, no install, no server — your documents live in IndexedDB on your own device.</p>
+    </div>
+    <img src="../assets/preview.png" alt="Office by bittuhere dashboard with app tiles and recent documents">
+  </div>
+
+  <h2>1. Open the suite</h2>
+  <p>Visit <a href="https://msoffice.bittuhere.pages.dev/">msoffice.bittuhere.pages.dev</a> (or the local URL from the <a href="../index.html">dashboard</a>). The landing page shows the four apps and your recent documents.</p>
+  <div class="grid">
+    <div class="tile"><b>Excel</b><span>Spreadsheets, 265+ functions, .xlsx / .xls / .csv</span></div>
+    <div class="tile"><b>Word</b><span>Print-layout documents, styles, .docx / .doc</span></div>
+    <div class="tile"><b>PowerPoint</b><span>Slides, designer, transitions, .pptx / .ppt</span></div>
+    <div class="tile"><b>OneNote</b><span>Freeform notebooks, ink, tags, offline transcription</span></div>
+  </div>
+
+  <h2>2. Create and save</h2>
+  <ul>
+    <li>Every app auto-works on a local document (Book1, Document1, Presentation1, Quick Notes).</li>
+    <li><b>Save</b> with <kbd>Ctrl</kbd>+<kbd>S</kbd> — files persist in IndexedDB and reappear under <b>Recent</b> on the dashboard.</li>
+    <li><b>Export</b> to real formats: <code>.xlsx</code>/<code>.xls</code>/<code>.csv</code> (Excel), <code>.docx</code>/<code>.doc</code> (Word), <code>.pptx</code>/<code>.ppt</code> (PowerPoint), HTML/JSON (OneNote).</li>
+    <li><b>Open</b> existing files via File → Open or drag-and-drop onto the window.</li>
+  </ul>
+
+  <h2>3. Dark mode &amp; search</h2>
+  <ul>
+    <li>The dashboard theme toggle (<kbd>☾</kbd>) syncs into every app — all four apps remember your choice.</li>
+    <li>The dashboard search box filters apps and documents live; press <kbd>/</kbd> to focus it.</li>
+    <li>Click your name on the dashboard to personalise it — it is stored locally.</li>
+  </ul>
+
+  <h2>4. Run it locally</h2>
+  <p>No build step. Serve the repository root with any static server:</p>
+  <pre><code>cd msoffice
+python3 -m http.server 8002 --bind 0.0.0.0
+# open http://localhost:8002/</code></pre>
+  <div class="note"><b>Note:</b> browsers block loading the OneNote speech model from a raw <code>file://</code> page. Use a local static server for full offline transcription.</div>
+
+  <h2>5. What you get out of the box</h2>
+  <table>
+    <tr><th>App</th><th>Highlights</th></tr>
+    <tr><td><b>Excel</b></td><td>265+ formula functions, charts, print engine, .xlsx/.xls/.csv round-trips</td></tr>
+    <tr><td><b>Word</b></td><td>Styles, footnotes, tab stops, headers/footers, .docx/.doc import + export</td></tr>
+    <tr><td><b>PowerPoint</b></td><td>Slide designer, transitions, slideshow, .pptx/.ppt import</td></tr>
+    <tr><td><b>OneNote</b></td><td>Notebooks, ink, tags, search, offline WASM speech-to-text</td></tr>
+  </table>
+  <p>Next: <a href="architecture.html">how the suite is built</a>, or <a href="deployment.html">deploy it yourself</a>.</p>
+
+  <div class="footer">
+    <span>Office Web Edition (clone) by bittuhere</span>
+    <span>·</span>
+    <a href="../index.html">Dashboard</a>
+    <a href="https://github.com/bittuhere/msoffice" target="_blank" rel="noopener">Source</a>
+    <a href="https://www.apache.org/licenses/LICENSE-2.0" target="_blank" rel="noopener">Apache 2.0</a>
+  </div>
+</div>
+</body>
+</html>

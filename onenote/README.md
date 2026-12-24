@@ -46,6 +46,27 @@ boxes, tables, pictures and ink strokes re-drawn as an SVG overlay. Verified by
 
 Everything lives in **IndexedDB** (`onenote-web-edition`) — notebook library, last session (notebook/section/page/zoom), options, pens, custom dictionary. No localStorage anywhere; no server; export happens client-side.
 
+## Speech model (heavy assets)
+
+Transcribe runs OpenAI Whisper (tiny, multilingual, int8) through ONNX Runtime Web — entirely in
+the browser, no server. The model is **~45 MB** and the decoder alone (`decoder_model_merged_quantized.onnx`)
+is **~30 MB**, which exceeds the 25 MB threshold for the main deploy.
+
+**Strategy:** `transcribe.js` resolves where it is being served and, when the page is *not* on
+the GitHub Pages host, loads the speech **model** from the already-active GitHub Pages copy
+(the ONNX Runtime Web wasm binaries, each < 10 MB, stay local under `./vendor/transformers/`
+and ship with the app):
+
+```
+model: https://bittuhere.github.io/msoffice/onenote/models/
+wasm : ./vendor/transformers/   (shipped with the app)
+```
+
+- Served from GitHub Pages itself → local `./models/` folder is used.
+- Override the model base with `window.MSOFFICE_MODELS_BASE` (see `docs/deployment.html`).
+- Once the main deploy can host the full model set, deploy `onenote/models/` as well —
+  the code prefers local model files automatically.
+
 ## Layout
 
 ```

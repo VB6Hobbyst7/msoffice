@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>FAQ — Office by bittuhere</title>
+<meta name="description" content="Frequently asked questions about Office by bittuhere: pricing, privacy, file formats, offline use, the speech model and local hosting.">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://msoffice.bittuhere.pages.dev/docs/faq.html">
+<meta property="og:type" content="article">
+<meta property="og:title" content="FAQ — Office by bittuhere">
+<meta property="og:description" content="Pricing, privacy, file formats, offline use, the speech model and local hosting.">
+<meta property="og:url" content="https://msoffice.bittuhere.pages.dev/docs/faq.html">
+<meta property="og:image" content="https://msoffice.bittuhere.pages.dev/assets/og-image.png">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="docs.css">
+</head>
+<body>
+<div class="topbar">
+  <div class="logo"><span style="background:#F25022"></span><span style="background:#7FBA00"></span><span style="background:#00A4EF"></span><span style="background:#FFB900"></span></div>
+  <span class="brand">Office <small>· by bittuhere</small></span>
+  <nav>
+    <a href="../index.html">Dashboard</a>
+    <a href="getting-started.html">Getting Started</a>
+    <a href="architecture.html">Architecture</a>
+    <a href="deployment.html">Deployment</a>
+    <a href="seo.html">SEO</a>
+    <a href="testing.html">Testing</a>
+    <a href="faq.html" class="active">FAQ</a>
+    <a href="privacy.html">Privacy</a>
+  </nav>
+</div>
+<div class="shell">
+  <h1>FAQ</h1>
+
+  <h2>Is it really free?</h2>
+  <p>Yes. Office by bittuhere is free to use, with no account, no subscription and no ads. It is licensed under the Apache License 2.0.</p>
+
+  <h2>Do my documents leave my computer?</h2>
+  <p>No. Everything runs client-side. Documents are stored in your browser's IndexedDB, and file export/import happens locally. The only network requests are loading the static files of the site itself (and, temporarily, the OneNote speech model binaries from the active GitHub Pages copy).</p>
+
+  <h2>Do I need to install anything?</h2>
+  <p>No. Open the site in any modern browser. To run the repository yourself, serve the folder with any static file server — no build step, no <code>npm install</code> for the apps.</p>
+
+  <h2>What file formats are supported?</h2>
+  <ul>
+    <li><b>Excel</b> — import/export <code>.xlsx</code>, <code>.xls</code> (legacy BIFF8 + SpreadsheetML-2003), <code>.csv</code>.</li>
+    <li><b>Word</b> — import/export <code>.docx</code>, import <code>.doc</code>.</li>
+    <li><b>PowerPoint</b> — import/export <code>.pptx</code>, import <code>.ppt</code>.</li>
+    <li><b>OneNote</b> — exports HTML/JSON (Microsoft never defined an open OneNote file format).</li>
+  </ul>
+
+  <h2>Can I use it offline?</h2>
+  <p>The apps run offline once the page has loaded, and documents persist in IndexedDB. The OneNote speech-to-text model is downloaded once and then cached by the browser, so transcription works offline after the first load.</p>
+
+  <h2>Why is the OneNote speech model loaded from GitHub Pages?</h2>
+  <p>The Whisper model is ~45 MB and the decoder alone is ~30 MB — above the 25 MB threshold for the main deploy. While the suite is hosted on its own domain, the heavy model and wasm binaries are fetched from the already-active GitHub Pages copy. The code prefers local files when served from GitHub Pages itself, and you can override the bases with <code>window.MSOFFICE_MODELS_BASE</code> / <code>window.MSOFFICE_WASM_BASE</code>. See the <a href="deployment.html">Deployment guide</a>.</p>
+
+  <h2>Does it work with Excel/Word/PowerPoint files from real Microsoft Office?</h2>
+  <p>Yes for the supported formats: the apps read and write the same OOXML/CFB containers Microsoft Office uses. Complex features (VBA macros, dynamic arrays, threaded comments) are intentionally not implemented — see the "known honest gaps" in each app's README.</p>
+
+  <h2>Can I host it myself?</h2>
+  <p>Yes — it is just static files. Any static host works; the <a href="deployment.html">Deployment guide</a> covers Cloudflare Pages and the caching/heavy-asset configuration.</p>
+
+  <h2>Where is the source?</h2>
+  <p>The source is at <a href="https://github.com/bittuhere/msoffice" target="_blank" rel="noopener">github.com/bittuhere/msoffice</a>. Contributions follow the house rules in <a href="https://github.com/bittuhere/msoffice#contributing" target="_blank" rel="noopener">CONTRIBUTING.md</a>.</p>
+
+  <div class="footer">
+    <span>Office Web Edition (clone) by bittuhere</span>
+    <span>·</span>
+    <a href="../index.html">Dashboard</a>
+    <a href="getting-started.html">Getting Started</a>
+    <a href="privacy.html">Privacy</a>
+    <a href="https://github.com/bittuhere/msoffice" target="_blank" rel="noopener">Source</a>
+  </div>
+</div>
+</body>
+</html>

@@ -20,13 +20,31 @@
 <head>
 <meta charset="utf-8"/>
 <meta name="viewport" content="width=device-width, initial-scale=1"/>
-<title>Presentation1 - PowerPoint</title>
+<title>PowerPoint — Free Online Slide Designer · Office by bittuhere</title>
+<meta name="description" content="A free, zero-dependency PowerPoint slide designer that runs in your browser — slides, designer layouts, transitions, slideshow and .pptx/.ppt import and export. Part of Office by bittuhere.">
+<meta name="robots" content="index, follow">
+<meta name="theme-color" content="#C43E1C">
+<link rel="canonical" href="https://msoffice.bittuhere.pages.dev/powerpoint/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Office by bittuhere">
+<meta property="og:title" content="PowerPoint — Office by bittuhere">
+<meta property="og:description" content="A free, zero-dependency PowerPoint slide designer that runs in your browser — slides, designer layouts, transitions, slideshow and .pptx/.ppt import and export.">
+<meta property="og:url" content="https://msoffice.bittuhere.pages.dev/powerpoint/">
+<meta property="og:image" content="https://msoffice.bittuhere.pages.dev/assets/og-image.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="PowerPoint — Office by bittuhere">
+<meta name="twitter:description" content="A free, zero-dependency PowerPoint slide designer that runs in your browser — slides, designer layouts, transitions, slideshow and .pptx/.ppt import and export.">
+<meta name="twitter:image" content="https://msoffice.bittuhere.pages.dev/assets/og-image.png">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="../assets/favicon.png" sizes="512x512" type="image/png">
 <link rel="stylesheet" href="ppt.css"/>
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23C43E1C'/%3E%3Cpath d='M10 8h8a7 7 0 010 14h-3v4h-5V8zm5 5v4h2.5a2 2 0 000-4H15z' fill='%23fff'/%3E%3C/svg%3E"/>
 </head>
 <body class="app">
 <!-- ======================= title bar ======================= -->
 <div id="titlebar">
+  <a id="back-home" href="../index.html" title="Back to the Office dashboard" style="display:flex;align-items:center;gap:6px;text-decoration:none;color:#fff;font-size:12px;font-weight:600;padding:4px 8px;border-radius:4px;margin-right:2px">
+    <svg viewBox="0 0 12 12" width="11" height="11" style="flex:none"><path d="M8 1L2 6l6 5" stroke="currentColor" stroke-width="1.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>Office
+  </a>
   <span id="tb-icon" title="PowerPoint"></span>
   <div id="qat"></div>
   <div id="doc-title" title="Presentation1.pptx - Saved to this PC"><span id="doc-name">Presentation1</span> - PowerPoint</div>
@@ -105,5 +123,22 @@
 <script src="app3.js"></script>
 <script src="app4.js"></script>
 <script src="boot.js"></script>
+<script>
+/* Back-to-dashboard link: prefer the local dashboard when one is served
+   next to this folder; otherwise fall back to the live site. */
+(function () {
+  var a = document.getElementById('back-home');
+  if (!a) return;
+  /* Prefer a real dashboard next door: fetch ../index.html and confirm it is
+     the dashboard (it carries #tiles), not this app served standalone. */
+  fetch('../index.html', { cache: 'no-store' })
+    .then(function (r) { if (!r.ok) throw 0; return r.text(); })
+    .then(function (html) {
+      var doc = new DOMParser().parseFromString(html, 'text/html');
+      a.href = doc.querySelector('#tiles') ? '../index.html' : 'https://msoffice.bittuhere.pages.dev/';
+    })
+    .catch(function () { a.href = 'https://msoffice.bittuhere.pages.dev/'; });
+})();
+</script>
 </body>
 </html>

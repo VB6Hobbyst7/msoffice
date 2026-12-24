@@ -342,7 +342,7 @@ function updateChrome() {
   $('#doc-name') && ($('#doc-name').textContent = (nb ? nb.name : 'OneNote') + (state._unsaved ? ' *' : ''));
   $('#nb-dot') && ($('#nb-dot').style.background = nb ? nb.color : NB_COLORS[0]);
   $('#nb-name') && ($('#nb-name').textContent = nb ? nb.name : '');
-  document.title = `${p && p.name !== 'Untitled page' ? p.name : (s ? s.name : '')} - OneNote`;
+  document.title = `${p && p.name !== 'Untitled page' ? p.name : (s ? s.name : '')} - OneNote · Office by bittuhere`;
   $('#tb-icon').innerHTML = svgIcon('onenote', 18);
   $('#nb-caret').innerHTML = svgIcon('chevD', 11);
   updateUndoUI();

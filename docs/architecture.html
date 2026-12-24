@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Architecture — Office by bittuhere</title>
+<meta name="description" content="How Office by bittuhere is built: zero dependencies, plain HTML/CSS/JS, IndexedDB storage, per-app file-format engines and the test batteries that keep it honest.">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://msoffice.bittuhere.pages.dev/docs/architecture.html">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Architecture — Office by bittuhere">
+<meta property="og:description" content="Zero dependencies, plain HTML/CSS/JS, IndexedDB storage and per-app file-format engines.">
+<meta property="og:url" content="https://msoffice.bittuhere.pages.dev/docs/architecture.html">
+<meta property="og:image" content="https://msoffice.bittuhere.pages.dev/assets/og-image.png">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="docs.css">
+</head>
+<body>
+<div class="topbar">
+  <div class="logo"><span style="background:#F25022"></span><span style="background:#7FBA00"></span><span style="background:#00A4EF"></span><span style="background:#FFB900"></span></div>
+  <span class="brand">Office <small>· by bittuhere</small></span>
+  <nav>
+    <a href="../index.html">Dashboard</a>
+    <a href="getting-started.html">Getting Started</a>
+    <a href="architecture.html" class="active">Architecture</a>
+    <a href="deployment.html">Deployment</a>
+    <a href="seo.html">SEO</a>
+    <a href="testing.html">Testing</a>
+    <a href="faq.html">FAQ</a>
+    <a href="privacy.html">Privacy</a>
+  </nav>
+</div>
+<div class="shell">
+  <h1>Architecture</h1>
+  <p>Office by bittuhere is a set of static files — <b>zero dependencies, zero build tooling</b>. Each app is a self-contained folder you can open from any static server, and the suite root adds the shared dashboard.</p>
+
+  <h2>Repository layout</h2>
+  <pre><code>msoffice/
+├── index.html            ⭐ Office dashboard (app tiles, recents, theme sync)
+├── excel/                Excel app + its file/format engines
+├── word/                 Word app + .docx engine
+├── powerpoint/           PowerPoint app + .pptx engine
+├── onenote/              OneNote app + offline speech-to-text
+│   ├── models/           Whisper-tiny ONNX model (~45 MB)
+│   └── vendor/           @xenova/transformers + ONNX Runtime Web (MIT)
+├── assets/               favicon, og-image, preview (brand assets)
+├── docs/                 this documentation
+├── tools/                asset generation scripts
+├── robots.txt            crawl directives
+├── sitemap.xml           SEO sitemap
+├── manifest.json         web app manifest
+├── 404.html              branded not-found page
+├── _headers              Cloudflare Pages cache rules
+├── LICENSE / NOTICE      Apache 2.0
+└── README.md             project overview</code></pre>
+
+  <h2>Design principles</h2>
+  <div class="grid">
+    <div class="tile"><b>Zero dependencies</b><span>No framework, no bundler. Plain ES5/ES6 JS, one file per concern.</span></div>
+    <div class="tile"><b>IndexedDB only</b><span>Every app carries a tiny <code>XKV</code> engine. No <code>localStorage</code> anywhere.</span></div>
+    <div class="tile"><b>Self-contained apps</b><span>Each app folder can be served standalone — no shared runtime to break.</span></div>
+    <div class="tile"><b>Real file formats</b><span>Hand-rolled OOXML/CFB readers &amp; writers — not screenshots or CSV-only shortcuts.</span></div>
+    <div class="tile"><b>Tracked behaviour</b><span>Playwright batteries drive each app through its public API and fail on any pageerror.</span></div>
+    <div class="tile"><b>Honest fidelity</b><span>Known gaps are documented, not hidden.</span></div>
+  </div>
+
+  <h2>Per-app file structure</h2>
+  <table>
+    <tr><th>File</th><th>Role</th></tr>
+    <tr><td><code>index.html</code></td><td>Chrome DOM: title bar, ribbon, formula bar, grid, status bar</td></tr>
+    <tr><td><code>idb.js</code></td><td><code>XKV</code> — IndexedDB key/value store, hydrated at boot, async flush</td></tr>
+    <tr><td><code>icons.js</code></td><td>SVG glyph registry for the app</td></tr>
+    <tr><td><code>rib.js</code></td><td>Ribbon construction from the command table</td></tr>
+    <tr><td><code>*.css</code></td><td>App styles (light + dark themes)</td></tr>
+    <tr><td><code>app.js … app4.js</code></td><td>Model, rendering, commands, dialogs, backstage, print, persistence</td></tr>
+    <tr><td><code>boot.js</code></td><td>Splash, storage hydration, session restore, wiring</td></tr>
+  </table>
+
+  <h2>The storage engine (XKV)</h2>
+  <p>Each app opens its own IndexedDB database (<code>excel-web-edition</code>, <code>word-web-edition</code>, <code>ppt-web-edition</code>, <code>onenote-web-edition</code>). At boot the whole store is hydrated into memory so app code stays synchronous; writes update memory instantly and flush asynchronously. Keys are namespaced per app (<code>xc.*</code>, <code>wc.*</code>, <code>pc.*</code>, <code>oc.*</code>). The dashboard reads all four databases to build the <b>Recent</b> list, and the theme toggle writes a theme key into each database so every app boots in the same mode.</p>
+
+  <h2>File-format engines</h2>
+  <ul>
+    <li><b>Excel</b> — <code>xlsx.js</code> (OOXML reader/writer: sheets, styles, merges, charts, media, rels) and <code>legacy.js</code> (BIFF8 <code>.xls</code> reader over OLE/CFB + SpreadsheetML-2003 writer).</li>
+    <li><b>Word</b> — <code>docx.js</code> / <code>docx-import.js</code> (<code>.docx</code> zip/XML reader &amp; writer, plus <code>.doc</code> import).</li>
+    <li><b>PowerPoint</b> — <code>pptx.js</code> (OOXML reader/writer) and <code>legacy.js</code> (<code>.ppt</code> CFB slide-text import).</li>
+    <li><b>OneNote</b> — no OOXML/legacy open format exists for OneNote, so it persists natively and exports HTML/JSON.</li>
+  </ul>
+
+  <h2>OneNote speech-to-text</h2>
+  <p><code>transcribe.js</code> runs OpenAI Whisper (tiny, multilingual, int8) through ONNX Runtime Web entirely in the browser. The model and wasm binaries are large (the decoder alone is ~30 MB), so while the suite is hosted on its own domain the heavy binaries are loaded from the active GitHub Pages copy — see <a href="deployment.html">Deployment</a> for the heavy-asset strategy and override points.</p>
+
+  <h2>The test surface</h2>
+  <p>Each app exposes a debug namespace (<code>X</code>, <code>W</code>, <code>ON</code>, <code>PP</code>) that is also the test surface: Playwright batteries drive the real app through these APIs and treat any uncaught <code>pageerror</code> as a failure. See <a href="testing.html">Testing</a>.</p>
+
+  <div class="footer">
+    <span>Office Web Edition (clone) by bittuhere</span>
+    <span>·</span>
+    <a href="../index.html">Dashboard</a>
+    <a href="getting-started.html">Getting Started</a>
+    <a href="deployment.html">Deployment</a>
+    <a href="https://github.com/bittuhere/msoffice" target="_blank" rel="noopener">Source</a>
+  </div>
+</div>
+</body>
+</html>

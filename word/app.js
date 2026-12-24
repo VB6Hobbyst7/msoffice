@@ -2627,7 +2627,7 @@ W.refreshStates = refreshStates;
 /* title state */
 function updateTitleState() {
   $('#tb-name').textContent = state.docName;
-  document.title = state.docName + ' - Word';
+  document.title = state.docName + ' - Word · Office by bittuhere';
 }
 W.updateTitleState = updateTitleState;
 

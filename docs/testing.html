@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Testing — Office by bittuhere</title>
+<meta name="description" content="How Office by bittuhere is tested: Playwright batteries that drive each app through its public namespace and fail on any page error.">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://msoffice.bittuhere.pages.dev/docs/testing.html">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Testing — Office by bittuhere">
+<meta property="og:description" content="Playwright batteries drive each app through its public namespace and fail on any page error.">
+<meta property="og:url" content="https://msoffice.bittuhere.pages.dev/docs/testing.html">
+<meta property="og:image" content="https://msoffice.bittuhere.pages.dev/assets/og-image.png">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="docs.css">
+</head>
+<body>
+<div class="topbar">
+  <div class="logo"><span style="background:#F25022"></span><span style="background:#7FBA00"></span><span style="background:#00A4EF"></span><span style="background:#FFB900"></span></div>
+  <span class="brand">Office <small>· by bittuhere</small></span>
+  <nav>
+    <a href="../index.html">Dashboard</a>
+    <a href="getting-started.html">Getting Started</a>
+    <a href="architecture.html">Architecture</a>
+    <a href="deployment.html">Deployment</a>
+    <a href="seo.html">SEO</a>
+    <a href="testing.html" class="active">Testing</a>
+    <a href="faq.html">FAQ</a>
+    <a href="privacy.html">Privacy</a>
+  </nav>
+</div>
+<div class="shell">
+  <h1>Testing</h1>
+  <p>The suite is guarded by automated Playwright batteries — roughly 1,140 end-to-end checks across the four apps. Every suite drives the <b>real app</b> through its public namespace and treats any uncaught <code>pageerror</code> as a failure.</p>
+
+  <h2>The rule: trackers or it didn't happen</h2>
+  <p>Behaviour only counts when a check exercises it. The batteries use the debug namespaces exposed by each app:</p>
+  <table>
+    <tr><th>App</th><th>Namespace</th><th>Sample checks</th></tr>
+    <tr><td>Excel</td><td><code>X</code></td><td>Formula engine, compliance audit, charts, print, xlsx round-trip</td></tr>
+    <tr><td>Word</td><td><code>W</code></td><td>Boot, editing, styles, docx round-trip, batch gauntlets</td></tr>
+    <tr><td>PowerPoint</td><td><code>PP</code></td><td>Slides, designer, transitions, pptx round-trip, chaos suites</td></tr>
+    <tr><td>OneNote</td><td><code>ON</code></td><td>Boot, notebooks, ink, tags, search, storage</td></tr>
+  </table>
+
+  <h2>Running a battery</h2>
+  <p>Serve the app, then run a tracker with Playwright. For example, the Excel suites expect the app served on a stable port:</p>
+  <pre><code>cd msoffice
+python3 -m http.server 8001 --bind 0.0.0.0   # serve excel/
+npx playwright test excel-clone/calctest.js  # formula engine battery</code></pre>
+  <p>Suites include: <code>calctest.js</code> (formula engine), <code>_comply.js</code> (Excel-behaviour compliance), <code>_rt-probe.js</code> (.xlsx round-trip), <code>xl-smoke.js</code> / <code>xl-full.js</code> (Excel UI), plus smoke/full/chaos suites for OneNote, Word and PowerPoint.</p>
+
+  <h2>What the batteries fail on</h2>
+  <ul>
+    <li><b>Any uncaught <code>pageerror</code></b> — a single undefined identifier anywhere fails the battery.</li>
+    <li>Assertion mismatches against real Excel/Office behaviour (selection model, formula results, file round-trips).</li>
+    <li>Storage round-trips: save → reload → verify the document survived in IndexedDB.</li>
+  </ul>
+
+  <h2>Manual smoke check after a change</h2>
+  <ol>
+    <li>Serve the suite root on a fresh port.</li>
+    <li>Open the dashboard: tiles, search, theme toggle, recents.</li>
+    <li>Open each app, create content, save, reload, verify it persisted.</li>
+    <li>Open OneNote → Transcribe and confirm the model loads (heavy-asset fallback active when needed).</li>
+  </ol>
+
+  <div class="footer">
+    <span>Office Web Edition (clone) by bittuhere</span>
+    <span>·</span>
+    <a href="../index.html">Dashboard</a>
+    <a href="architecture.html">Architecture</a>
+    <a href="https://github.com/bittuhere/msoffice" target="_blank" rel="noopener">Source</a>
+  </div>
+</div>
+</body>
+</html>

@@ -1,0 +1,52 @@
+# Cloudflare Pages configuration for Office by bittuhere
+# https://msoffice.bittuhere.pages.dev/
+
+# HTML pages: always revalidate so updates ship instantly
+/*.html
+  Cache-Control: no-cache, no-store, must-revalidate
+
+# Static assets: immutable, long-lived cache
+/assets/*
+  Cache-Control: public, max-age=31536000, immutable
+
+/excel/*.js
+  Cache-Control: public, max-age=31536000, immutable
+
+/excel/*.css
+  Cache-Control: public, max-age=31536000, immutable
+
+/word/*.js
+  Cache-Control: public, max-age=31536000, immutable
+
+/word/*.css
+  Cache-Control: public, max-age=31536000, immutable
+
+/powerpoint/*.js
+  Cache-Control: public, max-age=31536000, immutable
+
+/powerpoint/*.css
+  Cache-Control: public, max-age=31536000, immutable
+
+/onenote/*.js
+  Cache-Control: public, max-age=31536000, immutable
+
+/onenote/*.css
+  Cache-Control: public, max-age=31536000, immutable
+
+# WebAssembly + speech model binaries: immutable, range requests are fine
+/onenote/vendor/*.wasm
+  Cache-Control: public, max-age=31536000, immutable
+
+/onenote/models/*
+  Cache-Control: public, max-age=31536000, immutable
+  Accept-Ranges: bytes
+
+# Manifest / SEO files
+/manifest.json
+  Cache-Control: public, max-age=3600
+
+/robots.txt
+  Cache-Control: public, max-age=3600
+
+/sitemap.xml
+  Cache-Control: public, max-age=3600

@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Privacy — Office by bittuhere</title>
+<meta name="description" content="Privacy policy for Office by bittuhere: no accounts, no tracking, local-only storage, and exactly what is loaded over the network.">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://msoffice.bittuhere.pages.dev/docs/privacy.html">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Privacy — Office by bittuhere">
+<meta property="og:description" content="No accounts, no tracking, local-only storage — and exactly what is loaded over the network.">
+<meta property="og:url" content="https://msoffice.bittuhere.pages.dev/docs/privacy.html">
+<meta property="og:image" content="https://msoffice.bittuhere.pages.dev/assets/og-image.png">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="docs.css">
+</head>
+<body>
+<div class="topbar">
+  <div class="logo"><span style="background:#F25022"></span><span style="background:#7FBA00"></span><span style="background:#00A4EF"></span><span style="background:#FFB900"></span></div>
+  <span class="brand">Office <small>· by bittuhere</small></span>
+  <nav>
+    <a href="../index.html">Dashboard</a>
+    <a href="getting-started.html">Getting Started</a>
+    <a href="architecture.html">Architecture</a>
+    <a href="deployment.html">Deployment</a>
+    <a href="seo.html">SEO</a>
+    <a href="testing.html">Testing</a>
+    <a href="faq.html">FAQ</a>
+    <a href="privacy.html" class="active">Privacy</a>
+  </nav>
+</div>
+<div class="shell">
+  <h1>Privacy</h1>
+  <p>Office by bittuhere is designed to be private by construction. There is no backend, no account system and no analytics.</p>
+
+  <h2>What we store</h2>
+  <ul>
+    <li>Your documents, preferences and theme choice are stored <b>only in your browser</b> via IndexedDB.</li>
+    <li>Nothing is uploaded to any server. Clearing your browser data clears the documents.</li>
+    <li>No <code>localStorage</code>, cookies for tracking, or third-party scripts are used.</li>
+  </ul>
+
+  <h2>What is loaded over the network</h2>
+  <ul>
+    <li>The static files of the site itself (HTML, JS, CSS, images).</li>
+    <li><b>Temporary:</b> while the suite is hosted on its own domain, the OneNote speech model and ONNX Runtime Web wasm binaries are fetched from the active GitHub Pages copy. These are large binaries fetched once and then cached by the browser; no audio or documents are ever sent.</li>
+  </ul>
+
+  <h2>Microphone use (OneNote transcription)</h2>
+  <p>The OneNote <b>Transcribe</b> feature records audio <b>in your browser only</b>. The recording is converted to text locally by the Whisper model running in WebAssembly — the audio never leaves your device. Recording requires your explicit permission via the browser's media picker.</p>
+
+  <h2>Third parties</h2>
+  <p>The suite is self-contained and does not embed third-party services, trackers, fonts or analytics. The only external references are direct links (to the source repository and license) and, temporarily, the static model binaries described above.</p>
+
+  <h2>Changes</h2>
+  <p>This page describes the current design. If the deployment changes, this document will be updated to match.</p>
+
+  <div class="footer">
+    <span>Office Web Edition (clone) by bittuhere</span>
+    <span>·</span>
+    <a href="../index.html">Dashboard</a>
+    <a href="faq.html">FAQ</a>
+    <a href="https://github.com/bittuhere/msoffice" target="_blank" rel="noopener">Source</a>
+  </div>
+</div>
+</body>
+</html>

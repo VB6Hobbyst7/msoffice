@@ -1,0 +1,9 @@
+# robots.txt — Office by bittuhere
+# Canonical site: https://msoffice.bittuhere.pages.dev/
+
+User-agent: *
+Allow: /
+Disallow:
+
+# Sitemap
+Sitemap: https://msoffice.bittuhere.pages.dev/sitemap.xml

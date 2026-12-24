@@ -1304,7 +1304,7 @@ function markDirty() {
 }
 X.markDirty = markDirty;
 function updateTitleDirty() {
-  document.title = state.bookName + ' - Excel';
+  document.title = state.bookName + ' - Excel · Office by bittuhere';
 }
 
 /* ============================ 10. UNDO / REDO ============================ */

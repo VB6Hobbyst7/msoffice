@@ -1549,7 +1549,7 @@ function setPresName(name, silent) {
   if (!name) return;
   const old = state.presName;
   state.presName = name.replace(/\.pptx?$/i, '');
-  document.title = state.presName + ' - PowerPoint';
+  document.title = state.presName + ' - PowerPoint · Office by bittuhere';
   $('#doc-name').textContent = state.presName;
   const lib = JSON.parse(XKV.get('pc.docs') || '{}');
   if (old !== state.presName && lib[old] != null) { lib[state.presName] = lib[old]; delete lib[old]; XKV.set('pc.docs', JSON.stringify(lib)); }

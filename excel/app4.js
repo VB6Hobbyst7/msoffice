@@ -1400,7 +1400,7 @@ X.deleteDoc = function (name) {
 X.setBookName = function (name, silent) {
   state.bookName = name;
   $('#tb-name').textContent = name;
-  document.title = name + ' - Excel';
+  document.title = name + ' - Excel · Office by bittuhere';
   if (!silent) X.markDirty();
 };
 async function confirmLoseChanges() {

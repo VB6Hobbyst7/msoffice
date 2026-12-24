@@ -1,0 +1,62 @@
+/* Docs stylesheet — Office by bittuhere */
+:root {
+  --bg: #F5F3F1; --card: #FFFFFF; --text: #252423; --dim: #6E6E6E; --line: #E4E1DE;
+  --accent: #0F6CBD; --code-bg: #F0EDEA; --code-text: #2B2A29;
+  --green: #217346; --blue: #185ABD; --red: #C43E1C; --purple: #7719AA;
+}
+@media (prefers-color-scheme: dark) {
+  :root { --bg:#1B1D1F; --card:#26282B; --text:#E8E8E8; --dim:#A0A3A6; --line:#3A3D41;
+          --accent:#4C9BE0; --code-bg:#31343A; --code-text:#E8E8E8; }
+}
+* { margin: 0; padding: 0; box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body { font-family: 'Segoe UI', system-ui, sans-serif; background: var(--bg); color: var(--text); line-height: 1.65; }
+a { color: var(--accent); text-decoration: none; }
+a:hover { text-decoration: underline; }
+code, pre { font-family: 'Cascadia Code', Consolas, 'DejaVu Sans Mono', monospace; }
+code { background: var(--code-bg); color: var(--code-text); padding: 2px 6px; border-radius: 4px; font-size: .92em; }
+pre { background: var(--code-bg); color: var(--code-text); padding: 16px 18px; border-radius: 8px; overflow-x: auto; line-height: 1.5; }
+pre code { background: none; padding: 0; }
+
+/* layout */
+.topbar { position: sticky; top: 0; z-index: 20; height: 52px; background: var(--card); border-bottom: 1px solid var(--line); display: flex; align-items: center; gap: 16px; padding: 0 24px; }
+.topbar .logo { display: flex; gap: 5px; align-items: center; }
+.topbar .logo span { width: 18px; height: 18px; border-radius: 4px; display: block; }
+.topbar .brand { font-weight: 700; font-size: 15px; }
+.topbar .brand small { color: var(--dim); font-weight: 400; }
+.topbar nav { margin-left: auto; display: flex; gap: 4px; flex-wrap: wrap; }
+.topbar nav a { padding: 6px 12px; border-radius: 6px; font-size: 13px; color: var(--text); }
+.topbar nav a:hover { background: var(--bg); text-decoration: none; }
+.topbar nav a.active { background: var(--accent); color: #fff; }
+
+.shell { max-width: 960px; margin: 0 auto; padding: 40px 24px 80px; }
+.shell.wide { max-width: 1100px; }
+h1 { font-size: 30px; font-weight: 700; margin-bottom: 8px; }
+h2 { font-size: 21px; font-weight: 700; margin: 38px 0 12px; padding-bottom: 6px; border-bottom: 1px solid var(--line); }
+h3 { font-size: 16px; font-weight: 600; margin: 24px 0 8px; }
+p { margin-bottom: 12px; }
+ul, ol { margin: 0 0 14px 22px; }
+li { margin-bottom: 5px; }
+table { width: 100%; border-collapse: collapse; margin: 14px 0 20px; background: var(--card); border: 1px solid var(--line); border-radius: 8px; overflow: hidden; font-size: 14px; }
+th, td { text-align: left; padding: 9px 14px; border-bottom: 1px solid var(--line); }
+th { background: var(--bg); font-weight: 600; }
+tr:last-child td { border-bottom: none; }
+.card { background: var(--card); border: 1px solid var(--line); border-radius: 10px; padding: 20px 22px; margin: 16px 0; }
+.note { background: color-mix(in srgb, var(--accent) 8%, var(--card)); border-left: 4px solid var(--accent); padding: 12px 16px; border-radius: 0 8px 8px 0; margin: 16px 0; font-size: 14px; }
+.note b { color: var(--accent); }
+.badge { display: inline-block; padding: 2px 10px; border-radius: 12px; font-size: 11px; font-weight: 700; letter-spacing: .3px; border: 1px solid var(--line); color: var(--dim); }
+.badge.green { color: var(--green); border-color: var(--green); }
+.badge.blue { color: var(--blue); border-color: var(--blue); }
+.badge.red { color: var(--red); border-color: var(--red); }
+.badge.purple { color: var(--purple); border-color: var(--purple); }
+.grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 12px; margin: 14px 0; }
+.grid .tile { background: var(--card); border: 1px solid var(--line); border-radius: 8px; padding: 14px; }
+.grid .tile b { display: block; font-size: 14px; }
+.grid .tile span { font-size: 12.5px; color: var(--dim); }
+.footer { margin-top: 60px; padding-top: 18px; border-top: 1px solid var(--line); color: var(--dim); font-size: 13px; display: flex; gap: 16px; flex-wrap: wrap; }
+.footer a { color: var(--accent); }
+kbd { font-family: inherit; font-size: 12px; background: var(--card); border: 1px solid var(--line); border-bottom-width: 2px; border-radius: 5px; padding: 1px 7px; }
+.hero { display: flex; gap: 20px; align-items: center; background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 26px 28px; margin-bottom: 30px; }
+.hero img { border-radius: 8px; border: 1px solid var(--line); max-width: 380px; width: 100%; }
+.hero h1 { margin-bottom: 6px; }
+.hero p { color: var(--dim); margin: 0; font-size: 14.5px; }

@@ -20,8 +20,23 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Document1 - Word</title>
-<link rel="icon" href='data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32"><rect x="2" y="2" width="28" height="28" rx="4" fill="%232B579A"/><path d="M9 9.4h2.6l2.2 9.9 2.6-9.9h2.2l2.6 9.9 2.3-9.9H26l-3.4 13.2h-2.5l-2.6-10-2.6 10h-2.5z" fill="white"/></svg>'>
+<title>Word — Free Online Document Editor · Office by bittuhere</title>
+<meta name="description" content="A free, zero-dependency Word document editor that runs in your browser — print-layout pages, styles, footnotes, real tab stops and .docx/.doc import and export. Part of Office by bittuhere.">
+<meta name="robots" content="index, follow">
+<meta name="theme-color" content="#2B579A">
+<link rel="canonical" href="https://msoffice.bittuhere.pages.dev/word/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Office by bittuhere">
+<meta property="og:title" content="Word — Office by bittuhere">
+<meta property="og:description" content="A free, zero-dependency Word document editor that runs in your browser — print-layout pages, styles, footnotes, real tab stops and .docx/.doc import and export.">
+<meta property="og:url" content="https://msoffice.bittuhere.pages.dev/word/">
+<meta property="og:image" content="https://msoffice.bittuhere.pages.dev/assets/og-image.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Word — Office by bittuhere">
+<meta name="twitter:description" content="A free, zero-dependency Word document editor that runs in your browser — print-layout pages, styles, footnotes, real tab stops and .docx/.doc import and export.">
+<meta name="twitter:image" content="https://msoffice.bittuhere.pages.dev/assets/og-image.png">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="../assets/favicon.png" sizes="512x512" type="image/png">
 <link rel="stylesheet" href="word.css">
 </head>
 <body>
@@ -30,6 +45,9 @@
   <!-- ======================= TITLE BAR ======================= -->
   <header id="titlebar" class="tb">
     <div class="tb-left">
+      <a id="back-home" href="../index.html" title="Back to the Office dashboard" style="display:flex;align-items:center;gap:6px;text-decoration:none;color:inherit;font-size:12px;font-weight:600;padding:4px 8px;border-radius:4px;margin-right:2px">
+        <svg viewBox="0 0 12 12" width="11" height="11" style="flex:none"><path d="M8 1L2 6l6 5" stroke="currentColor" stroke-width="1.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>Office
+      </a>
       <div class="tb-brand" title="Microsoft Word">
         <svg viewBox="0 0 32 32" aria-hidden="true"><rect x="2" y="2" width="28" height="28" rx="3" fill="#24487F"/><path d="M9 9.6h2.5l2.2 9.7 2.6-9.7h2.1l2.6 9.7 2.3-9.7h2.5l-3.4 12.8H20.4l-2.6-9.8-2.6 9.8H12.6z" fill="#fff"/></svg>
       </div>
@@ -136,5 +154,22 @@
 <script src="app.js"></script>
 <script src="app2.js"></script>
 <script src="boot.js"></script>
+<script>
+/* Back-to-dashboard link: prefer the local dashboard when one is served
+   next to this folder; otherwise fall back to the live site. */
+(function () {
+  var a = document.getElementById('back-home');
+  if (!a) return;
+  /* Prefer a real dashboard next door: fetch ../index.html and confirm it is
+     the dashboard (it carries #tiles), not this app served standalone. */
+  fetch('../index.html', { cache: 'no-store' })
+    .then(function (r) { if (!r.ok) throw 0; return r.text(); })
+    .then(function (html) {
+      var doc = new DOMParser().parseFromString(html, 'text/html');
+      a.href = doc.querySelector('#tiles') ? '../index.html' : 'https://msoffice.bittuhere.pages.dev/';
+    })
+    .catch(function () { a.href = 'https://msoffice.bittuhere.pages.dev/'; });
+})();
+</script>
 </body>
 </html>
