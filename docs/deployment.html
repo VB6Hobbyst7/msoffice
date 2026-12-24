@@ -3,14 +3,14 @@
 <head>
 <meta charset="utf-8">
 <title>Deployment — Office by bittuhere</title>
-<meta name="description" content="Deploy Office by bittuhere to Cloudflare Pages (msoffice.bittuhere.pages.dev): heavy assets, caching, the GitHub Pages fallback and local preview.">
+<meta name="description" content="Deploy Office by bittuhere to Cloudflare Pages (msoffice-web.pages.dev): heavy assets, caching, the GitHub Pages fallback and local preview.">
 <meta name="robots" content="index, follow">
-<link rel="canonical" href="https://msoffice.bittuhere.pages.dev/docs/deployment.html">
+<link rel="canonical" href="https://msoffice-web.pages.dev/docs/deployment.html">
 <meta property="og:type" content="article">
 <meta property="og:title" content="Deployment — Office by bittuhere">
 <meta property="og:description" content="Deploy to Cloudflare Pages, cache rules, the GitHub Pages heavy-asset fallback and local preview.">
-<meta property="og:url" content="https://msoffice.bittuhere.pages.dev/docs/deployment.html">
-<meta property="og:image" content="https://msoffice.bittuhere.pages.dev/assets/og-image.png">
+<meta property="og:url" content="https://msoffice-web.pages.dev/docs/deployment.html">
+<meta property="og:image" content="https://msoffice-web.pages.dev/assets/og-image.png">
 <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="docs.css">
 </head>
@@ -31,7 +31,7 @@
 </div>
 <div class="shell">
   <h1>Deployment</h1>
-  <p>The suite is a folder of static files — it deploys anywhere static hosting works. The live instance lives at <a href="https://msoffice.bittuhere.pages.dev/">msoffice.bittuhere.pages.dev</a> (Cloudflare Pages).</p>
+  <p>The suite is a folder of static files — it deploys anywhere static hosting works. The live instance lives at <a href="https://msoffice-web.pages.dev/">msoffice-web.pages.dev</a> (Cloudflare Pages).</p>
 
   <h2>1. Cloudflare Pages</h2>
   <ol>
@@ -42,28 +42,30 @@
   </ol>
   <div class="note"><b>Caching:</b> the repository ships a <code>_headers</code> file with Cloudflare-friendly rules — HTML is revalidated, while JS/CSS/images and the model binaries are immutable for one year.</div>
 
-  <h2>2. Heavy assets (&gt; 25 MB) and the GitHub Pages fallback</h2>
+  <h2>2. Heavy assets (&gt; 25 MB) and the CDN split</h2>
   <p>One asset in the repository exceeds 25 MB:</p>
   <table>
-    <tr><th>File</th><th>Size</th><th>Status</th></tr>
-    <tr><td><code>onenote/models/Xenova/whisper-tiny/onnx/decoder_model_merged_quantized.onnx</code></td><td>~30 MB</td><td><span class="badge red">&gt; 25 MB</span></td></tr>
-    <tr><td><code>…/encoder_model_quantized.onnx</code></td><td>~9.7 MB</td><td><span class="badge green">OK</span></td></tr>
-    <tr><td><code>…/tokenizer.json</code></td><td>~2.4 MB</td><td><span class="badge green">OK</span></td></tr>
-    <tr><td><code>onenote/vendor/transformers/*.wasm</code> (4 files)</td><td>~8.8–9.6 MB each</td><td><span class="badge green">OK</span></td></tr>
+    <tr><th>File</th><th>Size</th><th>Served from</th></tr>
+    <tr><td><code>onenote/models/Xenova/whisper-tiny/onnx/decoder_model_merged_quantized.onnx</code></td><td>~30 MB</td><td><span class="badge red">&gt; 25 MB</span> → Hugging Face Spaces CDN</td></tr>
+    <tr><td><code>…/encoder_model_quantized.onnx</code></td><td>~9.7 MB</td><td><span class="badge green">OK</span> → GitHub Pages</td></tr>
+    <tr><td><code>…/tokenizer.json</code></td><td>~2.4 MB</td><td><span class="badge green">OK</span> → GitHub Pages</td></tr>
+    <tr><td><code>onenote/vendor/transformers/*.wasm</code> (4 files)</td><td>~8.8–9.6 MB each</td><td><span class="badge green">OK</span> → local (shipped)</td></tr>
   </table>
-  <p><b>Temporary strategy:</b> <code>onenote/transcribe.js</code> detects where it is being served and, when the page is <i>not</i> on the GitHub Pages host, loads the speech <b>model</b> from the already-active GitHub Pages copy (the ONNX Runtime Web wasm binaries, each &lt; 10 MB, stay local under <code>./vendor/transformers/</code> and ship with the app):</p>
-  <pre><code>model: https://bittuhere.github.io/msoffice/onenote/models/
-wasm : ./vendor/transformers/   (shipped with the app)</code></pre>
+  <p><b>Strategy:</b> <code>onenote/transcribe.js</code> loads each piece from the lightest available source:</p>
+  <pre><code>decoder (~30 MB):  https://bittuhere-msoffice-cdn.static.hf.space/decoder_model_merged_quantized.onnx
+rest of model:     https://bittuhere.github.io/msoffice/onenote/models/
+wasm engine:       ./vendor/transformers/   (shipped with the app)</code></pre>
   <ul>
-    <li>This keeps the main Cloudflare Pages deploy light (no 30 MB decoder) while the model is downloadable once and cached by the browser.</li>
-    <li>The same code serves local model files when the page is opened from GitHub Pages itself.</li>
-    <li><b>Override</b> the model base any time: set <code>window.MSOFFICE_MODELS_BASE</code> before the model loads.</li>
+    <li>The oversized <b>decoder</b> is fetched from the Hugging Face Spaces CDN via a fetch redirect — the only file over 25 MB, so it never bloats the main deploy.</li>
+    <li>The rest of the model (encoder, tokenizer, config) comes from the active GitHub Pages copy, or from local files when the page is served from GitHub Pages itself.</li>
+    <li>The ONNX Runtime Web wasm binaries (each &lt; 10 MB) ship with the app under <code>./vendor/transformers/</code>.</li>
+    <li><b>Override</b> any base: <code>window.MSOFFICE_HF_DECODER_URL</code> (decoder) or <code>window.MSOFFICE_MODELS_BASE</code> (rest of the model).</li>
   </ul>
-  <div class="note"><b>When the main deploy can host the full ~45 MB model set</b>, simply deploy <code>onenote/models/</code> to Cloudflare Pages as well — the code will prefer the local model files automatically.</div>
+  <div class="note"><b>When the main deploy can host the full ~45 MB model set</b>, deploy <code>onenote/models/</code> to Cloudflare Pages as well — the code will prefer local model files automatically.</div>
 
   <h2>3. Domains &amp; SEO</h2>
   <ul>
-    <li>Canonical domain: <code>https://msoffice.bittuhere.pages.dev/</code> — used in <code>rel="canonical"</code>, Open Graph <code>og:url</code> and <code>sitemap.xml</code>.</li>
+    <li>Canonical domain: <code>https://msoffice-web.pages.dev/</code> — used in <code>rel="canonical"</code>, Open Graph <code>og:url</code> and <code>sitemap.xml</code>.</li>
     <li><code>robots.txt</code> and <code>sitemap.xml</code> point at the canonical domain.</li>
     <li>All pages carry Open Graph + Twitter cards so "Office by bittuhere" is the brand in shares and search results.</li>
   </ul>

@@ -24,17 +24,17 @@
 <meta name="description" content="A free, zero-dependency OneNote notebook that runs in your browser — freeform pages, ink, tags, tables, media and offline speech-to-text. Part of Office by bittuhere.">
 <meta name="robots" content="index, follow">
 <meta name="theme-color" content="#7719AA">
-<link rel="canonical" href="https://msoffice.bittuhere.pages.dev/onenote/">
+<link rel="canonical" href="https://msoffice-web.pages.dev/onenote/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Office by bittuhere">
 <meta property="og:title" content="OneNote — Office by bittuhere">
 <meta property="og:description" content="A free, zero-dependency OneNote notebook that runs in your browser — freeform pages, ink, tags, tables, media and offline speech-to-text.">
-<meta property="og:url" content="https://msoffice.bittuhere.pages.dev/onenote/">
-<meta property="og:image" content="https://msoffice.bittuhere.pages.dev/assets/og-image.png">
+<meta property="og:url" content="https://msoffice-web.pages.dev/onenote/">
+<meta property="og:image" content="https://msoffice-web.pages.dev/assets/og-image.png">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="OneNote — Office by bittuhere">
 <meta name="twitter:description" content="A free, zero-dependency OneNote notebook that runs in your browser — freeform pages, ink, tags, tables, media and offline speech-to-text.">
-<meta name="twitter:image" content="https://msoffice.bittuhere.pages.dev/assets/og-image.png">
+<meta name="twitter:image" content="https://msoffice-web.pages.dev/assets/og-image.png">
 <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="../assets/favicon.png" sizes="512x512" type="image/png">
 <link rel="stylesheet" href="note.css"/>
@@ -128,9 +128,9 @@
     .then(function (r) { if (!r.ok) throw 0; return r.text(); })
     .then(function (html) {
       var doc = new DOMParser().parseFromString(html, 'text/html');
-      a.href = doc.querySelector('#tiles') ? '../index.html' : 'https://msoffice.bittuhere.pages.dev/';
+      a.href = doc.querySelector('#tiles') ? '../index.html' : 'https://msoffice-web.pages.dev/';
     })
-    .catch(function () { a.href = 'https://msoffice.bittuhere.pages.dev/'; });
+    .catch(function () { a.href = 'https://msoffice-web.pages.dev/'; });
 })();
 </script>
 </body>

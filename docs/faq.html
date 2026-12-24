@@ -5,12 +5,12 @@
 <title>FAQ — Office by bittuhere</title>
 <meta name="description" content="Frequently asked questions about Office by bittuhere: pricing, privacy, file formats, offline use, the speech model and local hosting.">
 <meta name="robots" content="index, follow">
-<link rel="canonical" href="https://msoffice.bittuhere.pages.dev/docs/faq.html">
+<link rel="canonical" href="https://msoffice-web.pages.dev/docs/faq.html">
 <meta property="og:type" content="article">
 <meta property="og:title" content="FAQ — Office by bittuhere">
 <meta property="og:description" content="Pricing, privacy, file formats, offline use, the speech model and local hosting.">
-<meta property="og:url" content="https://msoffice.bittuhere.pages.dev/docs/faq.html">
-<meta property="og:image" content="https://msoffice.bittuhere.pages.dev/assets/og-image.png">
+<meta property="og:url" content="https://msoffice-web.pages.dev/docs/faq.html">
+<meta property="og:image" content="https://msoffice-web.pages.dev/assets/og-image.png">
 <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="docs.css">
 </head>
@@ -52,8 +52,8 @@
   <h2>Can I use it offline?</h2>
   <p>The apps run offline once the page has loaded, and documents persist in IndexedDB. The OneNote speech-to-text model is downloaded once and then cached by the browser, so transcription works offline after the first load.</p>
 
-  <h2>Why is the OneNote speech model loaded from GitHub Pages?</h2>
-  <p>The Whisper model is ~45 MB and the decoder alone is ~30 MB — above the 25 MB threshold for the main deploy. While the suite is hosted on its own domain, the heavy model and wasm binaries are fetched from the already-active GitHub Pages copy. The code prefers local files when served from GitHub Pages itself, and you can override the bases with <code>window.MSOFFICE_MODELS_BASE</code> / <code>window.MSOFFICE_WASM_BASE</code>. See the <a href="deployment.html">Deployment guide</a>.</p>
+  <h2>Why is the OneNote speech model loaded from GitHub Pages and Hugging Face?</h2>
+  <p>The Whisper model is ~45 MB and the decoder alone is ~30 MB — above the 25 MB threshold for the main deploy. While the suite is hosted on its own domain, the oversized decoder is fetched from the Hugging Face Spaces CDN and the rest of the model from the already-active GitHub Pages copy; the ONNX wasm binaries (each &lt; 10 MB) ship with the app. The code prefers local files when served from GitHub Pages itself, and you can override the bases with <code>window.MSOFFICE_HF_DECODER_URL</code> / <code>window.MSOFFICE_MODELS_BASE</code>. See the <a href="deployment.html">Deployment guide</a>.</p>
 
   <h2>Does it work with Excel/Word/PowerPoint files from real Microsoft Office?</h2>
   <p>Yes for the supported formats: the apps read and write the same OOXML/CFB containers Microsoft Office uses. Complex features (VBA macros, dynamic arrays, threaded comments) are intentionally not implemented — see the "known honest gaps" in each app's README.</p>

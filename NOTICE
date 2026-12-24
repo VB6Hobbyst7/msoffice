@@ -4,15 +4,17 @@ Copyright 2026 bittuhere
 This product includes software developed as part of the
 msoffice project.
 
-Project home: https://msoffice.bittuhere.pages.dev/
+Project home: https://msoffice-web.pages.dev/
 Source:      https://github.com/bittuhere/msoffice
 Contact:      anurag670singh@gmail.com
 
 The OneNote offline speech-to-text feature includes:
 - @xenova/transformers 2.17.2 (MIT) — see onenote/vendor/transformers/LICENSE
 - ONNX Runtime Web (Apache 2.0)
-- OpenAI Whisper (tiny, multilingual) model weights — loaded from the
-  active GitHub Pages copy while the suite is hosted on its own domain.
+- OpenAI Whisper (tiny, multilingual) model weights — the oversized decoder
+  (~30 MB) is loaded from the Hugging Face Spaces CDN
+  (https://bittuhere-msoffice-cdn.static.hf.space/), the rest of the model
+  from the active GitHub Pages copy while the suite is hosted on its own domain.
 
 Licensed under the Apache License, Version 2.0 (the "License");
 you may not use this file except in compliance with the License.

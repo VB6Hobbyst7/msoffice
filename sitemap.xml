@@ -1,73 +1,73 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
-    <loc>https://msoffice.bittuhere.pages.dev/</loc>
+    <loc>https://msoffice-web.pages.dev/</loc>
     <lastmod>2026-12-24</lastmod>
     <changefreq>weekly</changefreq>
     <priority>1.0</priority>
   </url>
   <url>
-    <loc>https://msoffice.bittuhere.pages.dev/excel/</loc>
+    <loc>https://msoffice-web.pages.dev/excel/</loc>
     <lastmod>2026-12-24</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
   </url>
   <url>
-    <loc>https://msoffice.bittuhere.pages.dev/word/</loc>
+    <loc>https://msoffice-web.pages.dev/word/</loc>
     <lastmod>2026-12-24</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
   </url>
   <url>
-    <loc>https://msoffice.bittuhere.pages.dev/powerpoint/</loc>
+    <loc>https://msoffice-web.pages.dev/powerpoint/</loc>
     <lastmod>2026-12-24</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
   </url>
   <url>
-    <loc>https://msoffice.bittuhere.pages.dev/onenote/</loc>
+    <loc>https://msoffice-web.pages.dev/onenote/</loc>
     <lastmod>2026-12-24</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
   </url>
   <url>
-    <loc>https://msoffice.bittuhere.pages.dev/docs/getting-started.html</loc>
+    <loc>https://msoffice-web.pages.dev/docs/getting-started.html</loc>
     <lastmod>2026-12-24</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
-    <loc>https://msoffice.bittuhere.pages.dev/docs/architecture.html</loc>
+    <loc>https://msoffice-web.pages.dev/docs/architecture.html</loc>
     <lastmod>2026-12-24</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
-    <loc>https://msoffice.bittuhere.pages.dev/docs/deployment.html</loc>
+    <loc>https://msoffice-web.pages.dev/docs/deployment.html</loc>
     <lastmod>2026-12-24</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
-    <loc>https://msoffice.bittuhere.pages.dev/docs/seo.html</loc>
+    <loc>https://msoffice-web.pages.dev/docs/seo.html</loc>
     <lastmod>2026-12-24</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
-    <loc>https://msoffice.bittuhere.pages.dev/docs/testing.html</loc>
+    <loc>https://msoffice-web.pages.dev/docs/testing.html</loc>
     <lastmod>2026-12-24</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
-    <loc>https://msoffice.bittuhere.pages.dev/docs/faq.html</loc>
+    <loc>https://msoffice-web.pages.dev/docs/faq.html</loc>
     <lastmod>2026-12-24</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
-    <loc>https://msoffice.bittuhere.pages.dev/docs/privacy.html</loc>
+    <loc>https://msoffice-web.pages.dev/docs/privacy.html</loc>
     <lastmod>2026-12-24</lastmod>
     <changefreq>yearly</changefreq>
     <priority>0.4</priority>

@@ -97,7 +97,7 @@ for i, (letter, name, color) in enumerate(apps):
 
 # bottom strip
 rounded_rect(d, (60, 540, 1140, 600), 12, fill="#EFEBE6")
-d.text((84, 556), "msoffice.bittuhere.pages.dev", font=f(22, True), fill=ACCENT)
+d.text((84, 556), "msoffice-web.pages.dev", font=f(22, True), fill=ACCENT)
 d.text((560, 556), "Zero dependencies · 100% client-side · IndexedDB storage", font=f(20), fill=DIM)
 
 og.save(os.path.join(ASSETS, "og-image.png"))

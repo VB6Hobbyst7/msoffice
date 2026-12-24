@@ -52,18 +52,21 @@ Transcribe runs OpenAI Whisper (tiny, multilingual, int8) through ONNX Runtime W
 the browser, no server. The model is **~45 MB** and the decoder alone (`decoder_model_merged_quantized.onnx`)
 is **~30 MB**, which exceeds the 25 MB threshold for the main deploy.
 
-**Strategy:** `transcribe.js` resolves where it is being served and, when the page is *not* on
-the GitHub Pages host, loads the speech **model** from the already-active GitHub Pages copy
-(the ONNX Runtime Web wasm binaries, each < 10 MB, stay local under `./vendor/transformers/`
-and ship with the app):
+**Strategy:** `transcribe.js` loads each piece from the lightest available source — a fetch
+redirect sends the oversized decoder to the Hugging Face Spaces CDN, the rest of the model to
+the active GitHub Pages copy (or local files when served from GitHub Pages), and the wasm engine
+ships with the app:
 
 ```
-model: https://bittuhere.github.io/msoffice/onenote/models/
-wasm : ./vendor/transformers/   (shipped with the app)
+decoder (~30 MB):  https://bittuhere-msoffice-cdn.static.hf.space/decoder_model_merged_quantized.onnx
+rest of model:     https://bittuhere.github.io/msoffice/onenote/models/
+wasm engine:       ./vendor/transformers/   (shipped with the app)
 ```
 
-- Served from GitHub Pages itself → local `./models/` folder is used.
-- Override the model base with `window.MSOFFICE_MODELS_BASE` (see `docs/deployment.html`).
+- Only the decoder (the single file over 25 MB) comes from Hugging Face Spaces.
+- Served from GitHub Pages itself → the local `./models/` folder is used for the rest of the model.
+- Override the decoder URL with `window.MSOFFICE_HF_DECODER_URL` or the model base with
+  `window.MSOFFICE_MODELS_BASE` (see `docs/deployment.html`).
 - Once the main deploy can host the full model set, deploy `onenote/models/` as well —
   the code prefers local model files automatically.
 

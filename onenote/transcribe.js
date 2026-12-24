@@ -24,16 +24,19 @@
                  is ~30 MB and exceeds the 25 MB hosting threshold)
    Engine files: ./vendor/transformers/ (MIT — @xenova/transformers 2.17.2)
 
-   HEAVY-ASSET STRATEGY (temporary):
-   Only the speech MODEL is offloaded to the already-active GitHub Pages copy
-   while the suite is hosted on its own domain (the decoder alone is ~30 MB,
-   above the 25 MB threshold):
-     - model files:  https://bittuhere.github.io/msoffice/onenote/models/
-   The ONNX Runtime Web wasm binaries (each < 10 MB) stay local under
-   ./vendor/transformers/ — they are shipped with the app.
-   When the page itself is served from GitHub Pages the local model folder is
-   used. Override the model base with window.MSOFFICE_MODELS_BASE if you
-   host the model elsewhere.
+   HEAVY-ASSET STRATEGY:
+   - The oversized decoder (~30 MB, the only file over 25 MB) is loaded from
+     the Hugging Face Spaces CDN:
+       https://bittuhere-msoffice-cdn.static.hf.space/decoder_model_merged_quantized.onnx
+     (a fetch redirect rewrites any request for that file to the HF URL).
+   - The rest of the model (encoder, tokenizer, config — each < 25 MB) comes
+     from the active GitHub Pages copy while the suite is hosted on its own
+     domain, or from local files when served from GitHub Pages itself:
+       https://bittuhere.github.io/msoffice/onenote/models/
+   - The ONNX Runtime Web wasm binaries (each < 10 MB) stay local under
+     ./vendor/transformers/ and ship with the app.
+   Override the decoder URL with window.MSOFFICE_HF_DECODER_URL and the model
+   base with window.MSOFFICE_MODELS_BASE.
    ========================================================================== */
 'use strict';
 (function () {
@@ -42,11 +45,17 @@
 
   /* ---------------- heavy-asset base resolution ---------------- */
   const GITHUB_PAGES_BASE = 'https://bittuhere.github.io/msoffice/onenote/';
+  const HF_DECODER_URL =
+    'https://bittuhere-msoffice-cdn.static.hf.space/decoder_model_merged_quantized.onnx';
+  const DECODER_NAME = 'decoder_model_merged_quantized.onnx';
   const onGitHubPages = location.hostname === 'bittuhere.github.io' ||
                         location.hostname === 'www.bittuhere.github.io';
   function modelBase() {
     if (window.MSOFFICE_MODELS_BASE) return window.MSOFFICE_MODELS_BASE;
     return onGitHubPages ? './models/' : GITHUB_PAGES_BASE + 'models/';
+  }
+  function hfDecoderUrl() {
+    return window.MSOFFICE_HF_DECODER_URL || HF_DECODER_URL;
   }
   /* wasm engine lives next to transformers.min.js and ships with the app */
   const WASM_PATHS = './vendor/transformers/';
@@ -59,6 +68,16 @@
   function setModelState(s, err) {
     modelState = s; modelErr = err || '';
     modelWatchers.forEach(fn => { try { fn(s, modelErr); } catch (e) { /* watcher gone */ } });
+  }
+
+  /* Redirect the oversized decoder to the Hugging Face Spaces CDN while the
+     model loads; every other request (encoder, tokenizer, wasm) passes through. */
+  function withHfDecoder(fetchFn) {
+    return function (input, init) {
+      let url = (typeof input === 'string') ? input : ((input && input.url) || String(input));
+      if (url.indexOf(DECODER_NAME) !== -1) return fetchFn(hfDecoderUrl(), init);
+      return fetchFn(input, init);
+    };
   }
 
   async function ensurePipe(onProgress) {
@@ -76,11 +95,17 @@
           XP.env.backends.onnx.wasm.numThreads =
             (self.crossOriginIsolated ? Math.min(4, navigator.hardwareConcurrency || 2) : 1);
         } catch (e) { /* older Sandboxes */ }
-        const p = await XP.pipeline('automatic-speech-recognition', 'Xenova/whisper-tiny',
-          { quantized: true, progress_callback: onProgress });
-        pipe = p;
-        setModelState('ready');
-        return p;
+        const nativeFetch = window.fetch;
+        window.fetch = withHfDecoder(nativeFetch);
+        try {
+          const p = await XP.pipeline('automatic-speech-recognition', 'Xenova/whisper-tiny',
+            { quantized: true, progress_callback: onProgress });
+          pipe = p;
+          setModelState('ready');
+          return p;
+        } finally {
+          window.fetch = nativeFetch;
+        }
       })();
       pipeLoading.catch(err => { setModelState('error', (err && err.message) || String(err)); pipeLoading = null; throw err; });
       pipeLoading.catch(() => {});

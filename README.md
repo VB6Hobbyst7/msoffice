@@ -8,7 +8,7 @@
 Excel, Word, PowerPoint, OneNote** — built from **plain HTML/CSS/JS with zero dependencies and zero
 build tooling**, saved into **IndexedDB**, and guarded by **~1,140 automated end-to-end checks**.
 
-**Live:** <https://msoffice.bittuhere.pages.dev> · **Source:** <https://github.com/bittuhere/msoffice>
+**Live:** <https://msoffice-web.pages.dev> · **Source:** <https://github.com/bittuhere/msoffice>
 
 ![license](https://img.shields.io/badge/license-Apache--2.0-blue) ![deps](https://img.shields.io/badge/dependencies-zero-success) ![build](https://img.shields.io/badge/build-none-brightgreen) ![storage](https://img.shields.io/badge/storage-IndexedDB-0F6CBD)
 
@@ -93,18 +93,19 @@ LICENSE / NOTICE    Apache 2.0 attribution
 ## SEO & sharing
 
 The suite is wired so searches for **"Office by bittuhere"** surface the right pages:
-canonical domain `https://msoffice.bittuhere.pages.dev`, Open Graph + Twitter cards on every
+canonical domain `https://msoffice-web.pages.dev`, Open Graph + Twitter cards on every
 page, a `WebApplication` JSON-LD block on the dashboard, `robots.txt` and `sitemap.xml`, and
 brand assets in `assets/` (favicon, `og-image.png` 1200×630, `preview.png`). See [docs/seo.html](docs/seo.html).
 
 ## Heavy assets (> 25 MB)
 
 One asset exceeds 25 MB: `onenote/models/Xenova/whisper-tiny/onnx/decoder_model_merged_quantized.onnx` (~30 MB).
-While the suite is hosted on its own domain, the speech **model** is loaded from the
-already-active GitHub Pages copy (`https://bittuhere.github.io/msoffice/...`); the ONNX Runtime
-Web wasm binaries (each < 10 MB) stay local under `./vendor/transformers/` and ship with the app.
-`onenote/transcribe.js` handles this automatically and can be overridden with
-`window.MSOFFICE_MODELS_BASE`. Details in [docs/deployment.html](docs/deployment.html).
+`onenote/transcribe.js` loads each piece from the lightest source: the oversized **decoder** is
+fetched from the Hugging Face Spaces CDN (`https://bittuhere-msoffice-cdn.static.hf.space/...`),
+the rest of the model from the active GitHub Pages copy (`https://bittuhere.github.io/msoffice/...`),
+and the ONNX Runtime Web wasm binaries (each < 10 MB) stay local under `./vendor/transformers/`.
+Override with `window.MSOFFICE_HF_DECODER_URL` / `window.MSOFFICE_MODELS_BASE`.
+Details in [docs/deployment.html](docs/deployment.html).
 
 ## Deploy
 
